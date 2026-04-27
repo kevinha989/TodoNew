@@ -1,0 +1,45 @@
+<nav class="sidebar" [class.collapsed]="collapsed()">
+
+  <!-- Logo / Brand -->
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <span class="material-icons">check_circle</span>
+    </div>
+    <span class="brand-name">TodoApp</span>
+  </div>
+
+  <!-- Nav Items -->
+  <ul class="nav-list">
+    @for (item of navItems; track item.route) {
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [title]="item.label">
+          <span class="material-icons nav-icon">{{ item.icon }}</span>
+          <span class="nav-label">{{ item.label }}</span>
+          <span class="active-indicator"></span>
+        </a>
+      </li>
+    }
+  </ul>
+
+  <!-- Spacer -->
+  <div class="sidebar-spacer"></div>
+
+  <!-- Footer -->
+  <div class="sidebar-footer">
+    <div class="user-avatar">KD</div>
+    <div class="user-info">
+      <span class="user-name">Kevin Dev</span>
+      <span class="user-role">Administrator</span>
+    </div>
+  </div>
+
+  <!-- Collapse Toggle -->
+  <button class="collapse-btn" (click)="toggle()" [title]="collapsed() ? 'Expand' : 'Collapse'">
+    <span class="material-icons">{{ collapsed() ? 'chevron_right' : 'chevron_left' }}</span>
+  </button>
+
+</nav>
